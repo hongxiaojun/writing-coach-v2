@@ -1,0 +1,58 @@
+{
+  "name": "writing-coach",
+  "version": "2.0.0",
+  "mode": "scaffold",
+  "description": "对话式写作教练，通过HKR+R质量体系帮助用户打磨完整文章",
+  "triggers": [
+    "想写文章",
+    "打磨想法",
+    "梳理思路",
+    "写成文章",
+    "文章框架"
+  ],
+  "quality_system": "HKR+R",
+  "quality_dimensions": [
+    "happiness",
+    "knowledge",
+    "resonance",
+    "rhythm"
+  ],
+  "supported_platforms": [
+    "wechat",
+    "xiaohongshu",
+    "twitter"
+  ],
+  "structure": {
+    "SKILL.md": "Core routing and execution logic",
+    "agents/interface.yaml": "Interface definition and governance",
+    "scripts/trigger_eval.py": "Trigger detection evaluator",
+    "scripts/evaluate_hkr.py": "HKR+R quality evaluation script",
+    "references/hkr_r_guide.md": "HKR+R quality system guide",
+    "references/analogy_system.md": "Analogy creation guide",
+    "REPORT.md": "Improvement summary and documentation"
+  },
+  "exclusions": [
+    "不直接替用户写文章",
+    "不生成完整初稿（仅协助打磨）",
+    "不处理政治敏感内容",
+    "不处理违法违禁内容"
+  ],
+  "gates": {
+    "hkr_r_check": {
+      "required": true,
+      "stage": "polishing",
+      "threshold": "strict"
+    },
+    "platform_style": {
+      "required": true,
+      "stage": "publishing",
+      "threshold": "standard"
+    }
+  },
+  "metrics": {
+    "trigger_accuracy_target": 0.85,
+    "user_satisfaction_target": 4.0,
+    "hkr_completion_rate": 1.0,
+    "analogy_quality_target": 0.7
+  }
+}

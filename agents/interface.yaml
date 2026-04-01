@@ -1,0 +1,76 @@
+version: 1.0.0
+name: writing-coach
+description: 对话式写作教练，通过HKR+R质量体系帮助用户打磨文章
+
+triggers:
+  - phrases:
+      - "想写文章"
+      - "打磨想法"
+      - "梳理思路"
+      - "帮我写"
+      - "写成文章"
+    contexts:
+      - writing_creation
+      - content_refinement
+      - idea_development
+
+modes:
+  primary: scaffold  # 探索性对话引导
+  fallback: production  # 如需团队协作可切换
+
+input_schema:
+  type: object
+  properties:
+    stage:
+      type: string
+      enum: [exploration, framework, polishing, publishing]
+      description: 当前写作阶段
+    platform:
+      type: string
+      enum: [wechat, xiaohongshu, twitter, general]
+      description: 目标发布平台
+    draft_content:
+      type: string
+      description: 初稿内容（如有）
+
+output_format:
+  type: article_package
+  structure:
+    - title: string
+    - framework: array
+    - content: string
+    - hkr_eval: object
+    - platform_versions: object
+
+quality_gates:
+  - hkr_r_check:  # HKR+R质量检查
+      required: true
+      stage: polishing
+      threshold: strict
+  - platform_style:  # 平台风格适配
+      required: true
+      stage: publishing
+      threshold: standard
+
+resources:
+  references:
+    - hkr_r_guide: HKR+R质量体系详解
+    - analogy_system: 类比修辞创作指南
+    - platform_guide: 各平台风格规范
+  scripts:
+    - evaluate_hkr: HKR+R评分脚本
+    - suggest_analogy: 类比生成助手
+  reports:
+    - quality_report: 文章质量评估报告
+    - improvement_plan: 优化建议方案
+
+exclusions:
+  - 不直接替用户写文章
+  - 不生成完整初稿（仅协助打磨）
+  - 不处理政治敏感内容
+  - 不处理违法违禁内容
+
+governance:
+  review_frequency: quarterly
+  version_control: true
+  feedback_loop: user_satisfaction
